@@ -1,0 +1,835 @@
+:root {
+  --bg-deep: #060913;
+  --bg-mid: #0d1426;
+  --gold-1: #fff9d6;
+  --gold-2: #f7d36a;
+  --gold-3: #d49b27;
+  --gold-4: #8c5e08;
+  --silver-1: #ffffff;
+  --silver-2: #e2e8f0;
+  --silver-3: #94a3b8;
+  --silver-4: #475569;
+  --text-light: #f8fafc;
+  --text-muted: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: radial-gradient(circle at 50% 18%, #1a2342 0%, #0b1020 48%, #04060d 100%);
+  color: var(--text-light);
+  font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+#sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 燙金與燙銀字體 */
+.foil-gold-text {
+  background: linear-gradient(
+    135deg,
+    #fff7cc 0%,
+    #f5cf5e 22%,
+    #c68918 45%,
+    #fff0a6 66%,
+    #d69b27 84%,
+    #fff8d6 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75))
+    drop-shadow(0 0 8px rgba(246, 211, 101, 0.32));
+}
+
+.foil-silver-text {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #dbe4f0 28%,
+    #8c9bb0 52%,
+    #f1f5f9 78%,
+    #94a3b8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+}
+
+/* 頂部列 */
+.top-bar {
+  position: relative;
+  z-index: 10;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.today-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(246, 211, 101, 0.45);
+  box-shadow: 0 0 18px rgba(246, 211, 101, 0.14);
+  font-size: 0.88rem;
+  color: #fde68a;
+  backdrop-filter: blur(8px);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fde047;
+  box-shadow: 0 0 10px #fde047;
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.78); }
+}
+
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 232, 240, 0.45);
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
+  color: #f1f5f9;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 14px rgba(148, 163, 184, 0.18);
+}
+
+.sound-btn:hover {
+  transform: translateY(-1px);
+  border-color: #f6d365;
+  box-shadow: 0 0 18px rgba(246, 211, 101, 0.32);
+}
+
+/* 主內容 */
+.page-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.hero-eyebrow {
+  font-family: "Cinzel", serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.26em;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+  text-shadow: 0 0 10px rgba(226, 232, 240, 0.35);
+}
+
+.hero-title {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 900;
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.88rem, 1.8vw, 1rem);
+  line-height: 1.7;
+  color: #cbd5e1;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* 聖誕鈴鐺舞台 */
+.bell-stage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.bell-crown {
+  width: min(290px, 68vw);
+  margin-bottom: -24px;
+  z-index: 4;
+  filter: drop-shadow(0 8px 20px rgba(246, 211, 101, 0.35));
+}
+
+.crown-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 鈴鐺本體外殼 */
+.bell-body-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 46px 26px 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+/* 金銀閃耀鈴鐺輪廓背景 */
+.bell-silhouette {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 46% 46% 18% 18% / 36% 36% 12% 12%;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 246, 196, 0.26) 0%, transparent 56%),
+    radial-gradient(ellipse at 25% 55%, rgba(226, 232, 240, 0.16) 0%, transparent 45%),
+    linear-gradient(
+      145deg,
+      rgba(212, 155, 39, 0.28) 0%,
+      rgba(15, 23, 42, 0.88) 24%,
+      rgba(30, 41, 59, 0.92) 50%,
+      rgba(15, 23, 42, 0.9) 76%,
+      rgba(226, 232, 240, 0.25) 100%
+    );
+  border: 3px solid transparent;
+  box-shadow:
+    inset 0 0 42px rgba(246, 211, 101, 0.24),
+    inset 0 0 18px rgba(255, 255, 255, 0.18),
+    0 0 55px rgba(246, 211, 101, 0.22),
+    0 20px 60px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+/* 金銀雙色金屬邊框效果 */
+.bell-silhouette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: linear-gradient(
+    135deg,
+    #fff7cc,
+    #f6d365 20%,
+    #e2e8f0 40%,
+    #b8860b 60%,
+    #ffffff 80%,
+    #f6d365 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 鈴鐺表面流光掃過 */
+.bell-sheen {
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 55%;
+  height: 180%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 35%,
+    rgba(255, 248, 200, 0.22) 50%,
+    rgba(255, 255, 255, 0.05) 65%,
+    transparent 100%
+  );
+  transform: rotate(22deg);
+  animation: bellSheenSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bellSheenSweep {
+  0% { left: -65%; }
+  45%, 100% { left: 135%; }
+}
+
+.bell-rim-highlight {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 8px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #f6d365, #ffffff, #f6d365, transparent);
+  opacity: 0.65;
+  filter: blur(1px);
+}
+
+/* 鈴鐺內部的分層格子 */
+.bell-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.bell-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+/* 單日門片 */
+.door-card {
+  position: relative;
+  flex: 0 1 112px;
+  min-width: 82px;
+  min-height: 106px;
+  padding: 10px 8px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(226, 232, 240, 0.32);
+  background: linear-gradient(
+    155deg,
+    rgba(30, 41, 59, 0.9) 0%,
+    rgba(12, 18, 34, 0.96) 60%,
+    rgba(20, 29, 52, 0.92) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+
+.door-card:hover {
+  transform: translateY(-3px) scale(1.025);
+}
+
+/* 鎖定狀態（尚未到日期） */
+.door-card.is-locked {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: linear-gradient(155deg, rgba(19, 26, 44, 0.88), rgba(9, 13, 24, 0.95));
+  cursor: not-allowed;
+}
+
+.door-card.is-locked:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.door-card.is-locked.shake {
+  animation: lockShake 0.42s ease;
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-1.5deg); }
+  40% { transform: translateX(5px) rotate(1.5deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* 已解鎖狀態：金色邊框 + 日期數字金色流光移動閃耀 */
+.door-card.is-unlocked {
+  border-color: rgba(246, 211, 101, 0.72);
+  background: linear-gradient(
+    155deg,
+    rgba(46, 36, 16, 0.88) 0%,
+    rgba(17, 24, 39, 0.95) 52%,
+    rgba(52, 41, 18, 0.9) 100%
+  );
+  box-shadow:
+    inset 0 0 16px rgba(246, 211, 101, 0.22),
+    0 0 20px rgba(246, 211, 101, 0.24),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 卡片邊緣金色流光 */
+.door-card.is-unlocked::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 195, 0.24),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: cardShimmer 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cardShimmer {
+  0% { left: -85%; }
+  55%, 100% { left: 145%; }
+}
+
+/* 今日主角光環 */
+.door-card.is-today {
+  border-width: 2px;
+  border-color: #fff3b0;
+  box-shadow:
+    inset 0 0 22px rgba(255, 232, 133, 0.35),
+    0 0 28px rgba(246, 211, 101, 0.58),
+    0 0 48px rgba(246, 211, 101, 0.25);
+  animation: todayPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes todayPulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 18px rgba(255, 232, 133, 0.3),
+      0 0 24px rgba(246, 211, 101, 0.5);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 28px rgba(255, 245, 180, 0.5),
+      0 0 38px rgba(255, 230, 120, 0.85);
+  }
+}
+
+/* 已開啟過的天機 */
+.door-card.is-opened {
+  border-color: rgba(226, 232, 240, 0.72);
+  background: linear-gradient(
+    155deg,
+    rgba(30, 41, 59, 0.94) 0%,
+    rgba(22, 31, 51, 0.96) 50%,
+    rgba(49, 39, 17, 0.88) 100%
+  );
+}
+
+.door-date-label {
+  font-family: "Cinzel", serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* 核心要求：日期數字 */
+.door-num {
+  position: relative;
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-weight: 900;
+  font-size: 1.95rem;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+/* 未解鎖時的銀灰數字 */
+.door-card.is-locked .door-num {
+  background: linear-gradient(135deg, #cbd5e1 0%, #64748b 50%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.78;
+}
+
+/* 已解鎖時：金色光彩沿著數字移動閃耀 */
+.door-card.is-unlocked .door-num {
+  background: linear-gradient(
+    110deg,
+    #b7791f 0%,
+    #f6d365 22%,
+    #fffbe0 40%,
+    #ffffff 48%,
+    #ffe680 56%,
+    #d49b27 76%,
+    #f6d365 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldSweepNumber 2.3s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 226, 112, 0.65));
+}
+
+@keyframes goldSweepNumber {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+.door-weekday {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.door-status {
+  margin-top: 2px;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: #e2e8f0;
+  opacity: 0.88;
+}
+
+.door-card.is-locked .door-status {
+  color: #94a3b8;
+}
+
+.door-card.is-unlocked:not(.is-opened) .door-status {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+/* 第 25 天：鈴舌壓軸巨型勳章 */
+.clapper-wrapper {
+  position: relative;
+  z-index: 3;
+  margin-top: -18px;
+  display: flex;
+  justify-content: center;
+}
+
+.door-card.is-clapper {
+  flex: none;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  padding: 14px;
+  border-width: 3px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 248, 200, 0.25) 0%,
+    rgba(46, 33, 10, 0.94) 45%,
+    rgba(12, 16, 30, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 0 28px rgba(246, 211, 101, 0.35),
+    0 12px 35px rgba(0, 0, 0, 0.75),
+    0 0 36px rgba(246, 211, 101, 0.32);
+}
+
+.door-card.is-clapper .door-num {
+  font-size: 2.5rem;
+}
+
+.door-card.is-clapper .door-date-label {
+  font-size: 0.85rem;
+}
+
+.door-card.is-clapper .door-weekday {
+  font-size: 0.9rem;
+}
+
+.clapper-crown-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fef08a;
+  text-shadow: 0 0 8px rgba(254, 240, 138, 0.65);
+}
+
+/* 底部說明 */
+.footer-note {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+/* 鎖定 Toast */
+.oracle-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(24px);
+  z-index: 60;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(10, 15, 30, 0.94);
+  border: 1px solid rgba(246, 211, 101, 0.65);
+  color: #fef3c7;
+  font-family: "Noto Serif TC", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(246, 211, 101, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.oracle-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 天機揭曉彈窗 */
+.oracle-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.oracle-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.oracle-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 6, 15, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.oracle-card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 94vw);
+  padding: 38px 32px 32px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 0%, rgba(246, 211, 101, 0.16), transparent 55%),
+    linear-gradient(160deg, #131b31 0%, #090d1a 55%, #161224 100%);
+  border: 2px solid rgba(246, 211, 101, 0.72);
+  box-shadow:
+    inset 0 0 36px rgba(246, 211, 101, 0.18),
+    0 0 60px rgba(246, 211, 101, 0.28),
+    0 24px 64px rgba(0, 0, 0, 0.85);
+  text-align: center;
+  overflow: hidden;
+  transform: scale(0.88) translateY(18px);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.oracle-modal.is-open .oracle-card {
+  transform: scale(1) translateY(0);
+}
+
+.oracle-card.is-finale {
+  border-width: 3px;
+  border-color: #fff3b0;
+  background: radial-gradient(circle at 50% 10%, rgba(255, 240, 150, 0.28), transparent 60%),
+    linear-gradient(160deg, #241b0b 0%, #0d1222 52%, #1f172a 100%);
+  box-shadow:
+    inset 0 0 50px rgba(255, 224, 112, 0.28),
+    0 0 90px rgba(255, 215, 90, 0.48),
+    0 24px 70px rgba(0, 0, 0, 0.9);
+}
+
+.oracle-halo {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(246, 211, 101, 0.22) 30deg,
+    transparent 60deg,
+    rgba(226, 232, 240, 0.2) 120deg,
+    transparent 150deg,
+    rgba(246, 211, 101, 0.22) 210deg,
+    transparent 240deg,
+    rgba(226, 232, 240, 0.2) 300deg,
+    transparent 360deg
+  );
+  animation: rotateHalo 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotateHalo {
+  to { transform: rotate(360deg); }
+}
+
+.oracle-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 232, 240, 0.35);
+  background: rgba(15, 23, 42, 0.75);
+  color: #e2e8f0;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 4;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.oracle-close:hover {
+  border-color: #f6d365;
+  transform: rotate(90deg);
+}
+
+.oracle-seal {
+  position: relative;
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 211, 101, 0.55);
+  background: rgba(246, 211, 101, 0.12);
+  color: #fde68a;
+  font-family: "Noto Serif TC", serif;
+  font-size: 0.84rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 14px;
+}
+
+.oracle-date-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.oracle-date {
+  font-family: "Cinzel Decorative", serif;
+  font-weight: 900;
+  font-size: 2.3rem;
+}
+
+.oracle-weekday {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.oracle-tag {
+  position: relative;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+}
+
+.oracle-quote {
+  position: relative;
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+  font-size: clamp(1.18rem, 2.7vw, 1.48rem);
+  line-height: 1.75;
+  color: #fffbeb;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  margin-bottom: 18px;
+  padding: 0 6px;
+}
+
+.oracle-subnote {
+  position: relative;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #fde68a;
+  background: rgba(246, 211, 101, 0.08);
+  border: 1px dashed rgba(246, 211, 101, 0.35);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.oracle-footer-ornament {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #f6d365;
+  font-size: 1rem;
+}
+
+.ornament-line {
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f6d365, #ffffff, #f6d365, transparent);
+}
+
+/* 響應式調整 */
+@media (max-width: 760px) {
+  .bell-body-wrapper {
+    padding: 36px 12px 28px;
+  }
+
+  .bell-row {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .door-card {
+    flex: 0 1 78px;
+    min-width: 66px;
+    min-height: 90px;
+    padding: 8px 4px;
+    border-radius: 12px;
+  }
+
+  .door-num {
+    font-size: 1.5rem;
+  }
+
+  .door-weekday {
+    font-size: 0.7rem;
+  }
+
+  .door-card.is-clapper {
+    width: 142px;
+    height: 142px;
+  }
+}

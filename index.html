@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>師者天機｜聖誕鈴鐺降臨曆 Teacher's Advent Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 背景星塵與金銀閃耀粒子畫布 -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- 頂部控制列 -->
+  <header class="top-bar">
+    <div class="today-badge" id="today-badge">
+      <span class="badge-dot"></span>
+      <span id="today-text">讀取電腦日曆中…</span>
+    </div>
+    <button
+      id="sound-toggle"
+      class="sound-btn"
+      type="button"
+      aria-label="切換耶誕音效"
+      title="切換耶誕音效"
+    >
+      <span class="sound-icon" id="sound-icon">🔔</span>
+      <span class="sound-label" id="sound-label">音效：開啟</span>
+    </button>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- 主標題 -->
+    <section class="hero-header">
+      <p class="hero-eyebrow">✦ 2026 ADVENT ORACLE FOR TEACHERS ✦</p>
+      <h1 class="hero-title foil-gold-text">師者天機・聖誕鈴鐺降臨曆</h1>
+      <p class="hero-subtitle">
+        12/1 至 12/25，每日一則職場與教室的暗黑心靈雞湯。<br />
+        時辰未到，天機不可洩漏；吉日既臨，金光自會為你指引。
+      </p>
+    </section>
+
+    <!-- 聖誕鈴鐺主體 -->
+    <section class="bell-stage" aria-label="聖誕鈴鐺降臨曆">
+      <!-- 鈴鐺頂部緞帶與掛環 SVG -->
+      <div class="bell-crown" aria-hidden="true">
+        <svg viewBox="0 0 320 130" class="crown-svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff6c4" />
+              <stop offset="28%" stop-color="#f6d365" />
+              <stop offset="55%" stop-color="#d49b27" />
+              <stop offset="80%" stop-color="#ffef9f" />
+              <stop offset="100%" stop-color="#a87412" />
+            </linearGradient>
+            <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="30%" stop-color="#e2e8f0" />
+              <stop offset="55%" stop-color="#94a3b8" />
+              <stop offset="80%" stop-color="#f8fafc" />
+              <stop offset="100%" stop-color="#64748b" />
+            </linearGradient>
+            <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- 頂部金屬掛環 -->
+          <circle cx="160" cy="24" r="16" fill="none" stroke="url(#goldGrad)" stroke-width="6" filter="url(#glowFilter)" />
+          <circle cx="160" cy="24" r="10" fill="none" stroke="url(#silverGrad)" stroke-width="2" />
+          <!-- 雙層金銀蝴蝶結 -->
+          <path d="M160 66 C125 26, 60 30, 56 68 C52 100, 118 96, 160 72 Z" fill="url(#goldGrad)" opacity="0.95" />
+          <path d="M160 66 C195 26, 260 30, 264 68 C268 100, 202 96, 160 72 Z" fill="url(#goldGrad)" opacity="0.95" />
+          <path d="M160 68 C134 42, 84 44, 82 68 C80 88, 128 86, 160 72 Z" fill="url(#silverGrad)" opacity="0.72" />
+          <path d="M160 68 C186 42, 236 44, 238 68 C240 88, 192 86, 160 72 Z" fill="url(#silverGrad)" opacity="0.72" />
+          <!-- 緞帶垂尾 -->
+          <path d="M148 76 L112 124 L132 114 L142 126 L158 80 Z" fill="url(#goldGrad)" />
+          <path d="M172 76 L208 124 L188 114 L178 126 L162 80 Z" fill="url(#goldGrad)" />
+          <!-- 中心寶石結 -->
+          <circle cx="160" cy="70" r="14" fill="url(#silverGrad)" stroke="url(#goldGrad)" stroke-width="3.5" filter="url(#glowFilter)" />
+          <circle cx="160" cy="70" r="6" fill="#fffbe6" />
+        </svg>
+      </div>
+
+      <!-- 聖誕鈴鐺本體外框 -->
+      <div class="bell-body-wrapper">
+        <!-- 鈴鐺金屬輪廓背景與流光 -->
+        <div class="bell-silhouette" aria-hidden="true">
+          <div class="bell-sheen"></div>
+          <div class="bell-rim-highlight"></div>
+        </div>
+
+        <!-- 24 個梯形鈴鐺格子容器 (由 JS 依鈴鐺造型分層填入) -->
+        <div class="bell-grid" id="bell-grid"></div>
+      </div>
+
+      <!-- 第 25 天：鈴舌壓軸巨型勳章 -->
+      <div class="clapper-wrapper" id="clapper-wrapper"></div>
+    </section>
+
+    <!-- 底部提示 -->
+    <footer class="footer-note">
+      <p>
+        🔒 未到日期依電腦系統時間鎖定 ｜ ✨ 已解鎖日期數字將有金光流動閃耀 ｜ 🔔 點擊開啟每日天機
+      </p>
+    </footer>
+  </main>
+
+  <!-- 鎖定提示 Toast -->
+  <div class="oracle-toast" id="oracle-toast" role="status" aria-live="polite"></div>
+
+  <!-- 天機揭曉彈窗 -->
+  <div class="oracle-modal" id="oracle-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="oracle-backdrop" id="oracle-backdrop"></div>
+    <div class="oracle-card" id="oracle-card">
+      <button class="oracle-close" id="oracle-close" type="button" aria-label="關閉天機">✕</button>
+
+      <div class="oracle-halo" aria-hidden="true"></div>
+      <div class="oracle-seal" id="oracle-seal">✦ 天機已啟 ✦</div>
+
+      <div class="oracle-date-row">
+        <span class="oracle-date foil-gold-text" id="modal-date">12/1</span>
+        <span class="oracle-weekday foil-silver-text" id="modal-weekday">星期二</span>
+      </div>
+
+      <div class="oracle-tag" id="modal-tag">【職場渡劫】</div>
+
+      <blockquote class="oracle-quote" id="modal-quote">
+        「老師的天機正在顯現……」
+      </blockquote>
+
+      <p class="oracle-subnote" id="modal-subnote">
+        今日宜：深呼吸、微笑、把考卷交給明天。
+      </p>
+
+      <div class="oracle-footer-ornament" aria-hidden="true">
+        <span>❄</span>
+        <span class="ornament-line"></span>
+        <span>🔔</span>
+        <span class="ornament-line"></span>
+        <span>❄</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
